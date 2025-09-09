@@ -1,0 +1,17 @@
+<!-- templates/forex_highlights/buy_currency.html -->
+{% extends 'coinex_app/base.html' %}
+
+{% block content %}
+  <h2>Buy Currency</h2>
+
+  {% if error %}
+    <p>Error: {{ error }}</p>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <input type="submit" value="Buy">
+    </form>
+  {% endif %}
+{% endblock %}

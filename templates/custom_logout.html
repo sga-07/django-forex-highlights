@@ -1,0 +1,25 @@
+{% extends 'coinex_app/base.html' %} {# Assuming you have a base template #}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="text-center">Logout</h2>
+          </div>
+          <div class="card-body">
+            <p class="text-center">Are you sure you want to log out?</p>
+            <form method="post" action="{% url 'account_logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger btn-block mt-3">Logout</button>
+            </form>
+          </div>
+          <div class="card-footer text-center">
+            <p><a href="{% url 'home' %}">Back to Home</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

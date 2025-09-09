@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% load allauth %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CoinEx{% endblock %}</title>
+    <!-- Add Bootstrap CDN links -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <!-- Add your static files, CSS, or CDN links here -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+    <header>
+        <nav style="background-color: #3498db; padding: 10px;">
+    <ul style="list-style-type: none; margin: 0; padding: 0;">
+        <li style="display: inline-block; margin-right: 15px;">
+            <a style="text-decoration: none; color: #ffffff; font-weight: bold;" href="{% url 'home' %}">Home</a>
+        </li>
+        <li style="display: inline-block; margin-right: 15px;">
+            <a style="text-decoration: none; color: #ffffff; font-weight: bold;" href="{% url 'stripe_payment' %}">Make a Payment</a>
+        </li>
+        <li style="display: inline-block; margin-right: 15px;">
+            <a style="text-decoration: none; color: #ffffff; font-weight: bold;" href="{% url 'transaction_history' %}">Transaction History</a>
+        </li>
+        {% if user.is_authenticated %}
+            <li style="display: inline-block; margin-right: 15px;">
+                <a style="text-decoration: none; color: #ffffff; font-weight: bold;" href="{% url 'custom_logout' %}">Logout</a>
+            </li>
+        {% else %}
+            <li style="display: inline-block; margin-right: 15px;">
+                <a style="text-decoration: none; color: #ffffff; font-weight: bold;" href="{% url 'custom_login' %}">Login</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+
+    </header>
+
+
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <!-- Add footer content here -->
+    </footer>
+    <!-- Add Bootstrap JS and Popper.js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" integrity="sha384-iOqVuAgouTo5/gyuuD0uBU3GjF2tWS2sX9U8+z7VUqcA7zjQda3eF1dAotPIus1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8sh+WyFqQ8cF6jBhc4u6S3Z3I2DIbI9MEEx2g" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js" integrity="sha384-eMNCOe7tC1doHpGoWe/6oMVemdAVTMs2xqW4mwXrXsW0L84Iytr2wi5v2QjrP/xp" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+
+    <!-- Add your scripts or other common elements here -->
+</body>
+</html>

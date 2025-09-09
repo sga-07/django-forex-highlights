@@ -1,0 +1,195 @@
+{% extends 'coinex_app/base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Add your custom styles for the charts -->
+    <style>
+        canvas {
+            max-width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .data-container {
+            margin-bottom: 20px;
+        }
+
+        .data-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .data-value {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+    <form method="get" action="{% url 'highlights' %}">
+    <label for="sourceCurrency">Select Source Currency:</label>
+    <select id="sourceCurrency" name="source_currency">
+        {% for currency in available_currencies %}
+            <option value="{{ currency }}" {% if currency == selected_currency %}selected{% endif %}>
+                {{ currency }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Get Forex Data</button>
+    <p><a href="{% url 'exchange_currency' %}">Exchange Currency</a></p>
+    <p><a href="{% url 'buy_currency' %}">Buy Currency</a></p>
+    <p><a href="{% url 'transaction_history' %}">Transaction History</a></p>
+</form>
+
+
+
+    <!-- forex_highlights/highlights.html -->
+
+    <div class="data-container">
+        <h2>Real-time Rates</h2>
+        <label for="sourceCurrency">Select Source Currency:</label>
+        <select id="sourceCurrency">
+            <!-- Options will be dynamically added here using JavaScript -->
+        </select>
+        <canvas id="realTimeChart" width="400" height="200"></canvas>
+
+
+        <!-- Table for Real-time Rates -->
+        <table>
+            <tr>
+                <th>Currency</th>
+                <th>Rate</th>
+            </tr>
+            {% for key, value in real_time_data.quotes.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="data-container">
+        <h2>Historical Rates</h2>
+        <canvas id="historicalChart" width="400" height="200"></canvas>
+
+
+        <!-- Table for Historical Rates -->
+        <table>
+            <tr>
+                <th>Currency</th>
+                <th>Rate</th>
+            </tr>
+            {% for key, value in historical_data.quotes.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="data-container">
+        <h2>Output Rates</h2>
+        <canvas id="outputChart" width="400" height="200"></canvas>
+
+
+        <!-- Table for Output Rates -->
+        <table>
+            <tr>
+                <th>Currency</th>
+                <th>Rate</th>
+            </tr>
+            {% for key, value in output_data.quotes.items %}
+                <tr>
+                    <td>{{ key }}</td>
+                    <td>{{ value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- JavaScript to create charts -->
+    <script>
+       var sourceCurrencySelect = document.getElementById('sourceCurrency');
+
+    // Loop through available_currencies to create options dynamically
+    {% for currency in available_currencies %}
+        var option = document.createElement('option');
+        option.value = "{{ currency }}";
+        option.text = "{{ currency }}";
+        sourceCurrencySelect.add(option);
+    {% endfor %}
+        // Function to create a line chart
+        function createLineChart(ctx, labels, data, label, color) {
+            return new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: label,
+                        data: data,
+                        fill: false,
+                        borderColor: color,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Get the context of the canvas elements
+        var ctxOutput = document.getElementById('outputChart').getContext('2d');
+        var ctxHistorical = document.getElementById('historicalChart').getContext('2d');
+        var ctxRealTime = document.getElementById('realTimeChart').getContext('2d');
+
+        // Extract labels and data from output_data.quotes
+        var labelsOutput = [];
+        var dataOutput = [];
+        {% for key, value in output_data.quotes.items %}
+            labelsOutput.push("{{ key }}");
+            dataOutput.push({{ value }});
+        {% endfor %}
+        createLineChart(ctxOutput, labelsOutput, dataOutput, 'Output Rates', 'rgba(255, 99, 132, 1)');
+
+        // Extract labels and data from historical_data.quotes
+        var labelsHistorical = [];
+        var dataHistorical = [];
+        {% for key, value in historical_data.quotes.items %}
+            labelsHistorical.push("{{ key }}");
+            dataHistorical.push({{ value }});
+        {% endfor %}
+        createLineChart(ctxHistorical, labelsHistorical, dataHistorical, 'Historical Rates', 'rgba(54, 162, 235, 1)');
+
+        // Extract labels and data from real_time_data.quotes
+        var labelsRealTime = [];
+        var dataRealTime = [];
+        {% for key, value in real_time_data.quotes.items %}
+            labelsRealTime.push("{{ key }}");
+            dataRealTime.push({{ value }});
+        {% endfor %}
+        createLineChart(ctxRealTime, labelsRealTime, dataRealTime, 'Real-Time Rates', 'rgba(75, 192, 192, 1)');
+    </script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'coinex_app/base.html' %}
+{% load allauth %}
+
+{% block content %}
+    <div class="container mt-5">
+    <h1>Welcome to CoinEx</h1>
+    <p>This is the home page content. You can customize it as needed.</p>
+
+    <!-- Make a Payment button -->
+    <a href="{% url 'stripe_payment' %}" class="btn btn-primary">Make a Payment</a>
+
+    <!-- Sign Up button -->
+    <a href="{% url 'custom_signup' %}" class="btn btn-success">Sign Up</a>
+
+    <!-- Log In button -->
+    <a href="{% url 'custom_login' %}" class="btn btn-info">Log In</a>
+
+    {% if user.is_authenticated %}
+        <!-- Log Out button -->
+        <a href="{% url 'custom_logout' %}" class="btn btn-danger">Log Out</a>
+    {% endif %}
+
+    <!-- Transaction History button -->
+    <a href="{% url 'transaction_history' %}" class="btn btn-warning">Transaction History</a>
+
+    <!-- View Highlights button -->
+    <a href="{% url 'highlights' %}" class="btn btn-secondary">View Highlights</a>
+</div>
+
+{% endblock %}

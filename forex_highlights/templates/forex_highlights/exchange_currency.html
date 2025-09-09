@@ -1,0 +1,36 @@
+<!-- templates/forex_highlights/exchange_currency.html -->
+{% extends 'coinex_app/base.html' %}
+
+{% block content %}
+  <h2>Exchange Currency</h2>
+
+  {% if error %}
+    <p>Error: {{ error }}</p>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="base_currency">Base Currency:</label>
+      <select name="base_currency" id="base_currency">
+        {% for currency in available_currencies %}
+          <option value="{{ currency }}">{{ currency }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label for="target_currency">Target Currency:</label>
+      <select name="target_currency" id="target_currency">
+        {% for currency in available_currencies %}
+          <option value="{{ currency }}">{{ currency }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label for="amount_to_convert">Amount to Convert:</label>
+      <input type="number" name="amount_to_convert" id="amount_to_convert" required><br>
+
+      <input type="submit" value="Convert">
+    </form>
+
+    {% if base_currency and target_currency and amount_to_convert %}
+      <p>Converted Amount: {{ converted_amount }}</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}
